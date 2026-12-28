@@ -1,0 +1,21 @@
+{
+  "name": "wedding-room-planner-v1",
+  "version": "1.0.0",
+  "description": "Plan who sleeps where at a wedding: a map of the rooms, room blocks, and check-in on the day. Runs on your own Cloudflare account.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/api.test.js"
+  },
+  "devDependencies": { "wrangler": "^4.45.0" },
+  "engines": { "node": ">=22.5" },
+  "cloudflare": {
+    "bindings": {
+      "PASSCODE": { "description": "The passcode your family will use to sign in. **Replace the example** with at least 8 characters that nobody could guess." },
+      "DB": { "description": "Holds your rooms and guests. A new database is made for you." }
+    }
+  }
+}

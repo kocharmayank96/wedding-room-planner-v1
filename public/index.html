@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wedding rooms</title>
+<meta name="theme-color" content="#17323a"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="sides.css"><link rel="stylesheet" href="setup.css"></head>
+<body data-view="map">
+<div id="app" hidden>
+  <header>
+    <div class="prog"><h1>Wedding rooms</h1><p id="count"></p><div class="bar"><i id="bar"></i></div></div>
+    <nav id="nav" aria-label="Views">
+      <button data-a="view" data-x="map">Map</button><button data-a="view" data-x="guests" class="navGuests">Guests</button><button data-a="view" data-x="rooms">Rooms</button><button data-a="view" data-x="history">History</button>
+    </nav>
+    <button class="ico" id="undo" data-a="undo" aria-label="Undo last change">↶</button>
+    <button class="ico only-phone" data-a="search" aria-label="Search guests and rooms">⌕</button>
+    <button class="ico" data-a="menu" aria-label="More options">⋯</button>
+    <div id="teams" role="group" aria-label="Which side are you working on?"></div>
+  </header>
+  <section id="guests" aria-label="Guests">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search name, room or phone" aria-label="Search name, room or phone" autocomplete="off">
+      <div class="seg" id="gtabs"></div>
+      <div class="row"><select id="side" aria-label="Group"></select><select id="sort" aria-label="Order"><option value="size">Largest first</option><option value="name">A to Z</option></select></div>
+    </div>
+    <div id="glist" class="list" data-axis="y"></div>
+  </section>
+  <main id="mapView" aria-label="Map">
+    <div id="zones"></div>
+    <div id="wrap"><div id="map"></div></div>
+    <div id="ctl"><div><button data-a="zoom" data-x="1.5" aria-label="Zoom in">+</button><button data-a="zoom" data-x="0.667" aria-label="Zoom out">−</button></div></div>
+    <div id="dock"></div>
+  </main>
+  <section id="rooms" aria-label="Rooms"><div class="tools"><div class="seg" id="rtabs"></div><button class="btn" data-a="share">Share out rooms between the two sides</button></div><div id="rlist" class="list"></div></section>
+  <section id="history" aria-label="History"><div id="hlist" class="list"></div></section>
+  <aside id="sheet" hidden aria-live="polite"></aside>
+</div>
+<div id="gate" hidden><h1>Wedding rooms</h1><p></p>
+  <form id="gform"><label>Your name<input name="name" autocomplete="name" maxlength="40" required></label><label>Passcode<input name="passcode" type="password" autocomplete="current-password" required></label><p class="warn" id="gerr" role="alert"></p><button class="btn main">Sign in</button></form>
+  <button class="btn main" id="gagain" data-a="signin" hidden>Try again</button></div>
+<div id="setup" hidden></div>
+<div id="toast" role="status" hidden></div><div id="ghost" hidden></div><div id="print"></div>
+<script src="core.js"></script><script src="map.js"></script><script src="sides.js"></script><script src="ui.js"></script><script src="sample.js"></script><script src="blocks.js"></script><script src="tour.js"></script><script src="read.js"></script><script src="setup.js"></script>
+</body></html>

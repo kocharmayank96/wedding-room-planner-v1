@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "wedding-room-planner-v1",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // The database is made for you on the first deploy. Its tables are made on the first visit.
+  "d1_databases": [{ "binding": "DB", "database_name": "wedding-room-planner","database_id": "bdec0a8b-52e9-41ff-b4c5-182d9cfc4fc2" }],
+  "observability": { "enabled": true }
+}

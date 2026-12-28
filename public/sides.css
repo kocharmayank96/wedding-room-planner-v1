@@ -1,0 +1,33 @@
+:root{--a:#3b3a98;--b2:#c22d6d}
+.sideA{--s:var(--a)}.sideB{--s:var(--b2)}
+header{flex-wrap:wrap}
+#teams{order:9;flex:1 0 100%;display:flex;gap:4px;margin:4px 6px 0 0}#teams button{flex:1;white-space:nowrap;min-height:40px;border:0;border-radius:8px;background:#ffffff1f;color:#fff;font-weight:600;padding:4px}#teams [aria-pressed=true]{background:#fff;color:var(--ink)}#teams .sideA[aria-pressed=true],#teams .sideB[aria-pressed=true]{background:var(--s);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.tag{display:inline-block;font-style:normal;font-size:13px;font-weight:700;line-height:1.3;color:#fff;background:var(--s);padding:1px 7px;border-radius:3px;vertical-align:1px}.tag.sideB{border-radius:20px}
+/* room number: square label = groom, round label = bride, plain = not given to a side yet */
+.rm.sideA b,.rm.sideB b,.r>b.sideA,.r>b.sideB{background:var(--s);color:#fff;border-radius:calc(2px*var(--k,1));padding:0 calc(3px*var(--k,1));box-shadow:0 0 0 calc(1px*var(--k,1)) #fff}
+.rm.sideB b,.r>b.sideB{border-radius:99px;padding:0 calc(4px*var(--k,1))}
+.r>b{width:auto;min-width:40px;text-align:center}
+#map.l1 .rm b{width:auto}#map.l1 .rm{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start}
+#map.sharing .rm{--f:#8a989b;--p:#fff}#map.sharing .rm.sideA{--f:var(--a);--p:#d9d9f3}#map.sharing .rm.sideB{--f:var(--b2);--p:#fadbe8}#map.sharing .rm.full{background:var(--p);color:var(--f)}#map.sharing .rm{border-width:3px}
+.rm.wrong{box-shadow:0 0 0 calc(2.5px*var(--k)) var(--red)}
+.seg [aria-pressed=true].sideA,.seg [aria-pressed=true].sideB{background:var(--s);color:#fff}
+#gtabs button,#rtabs button{flex:1 1 auto;font-size:14.5px;padding:0 3px;white-space:nowrap}.r .warn{display:block}
+.pair{display:flex;gap:6px;flex:none}.btn.sideA,.btn.sideB{color:var(--s);border-color:var(--s)}.btn.fill{background:var(--s);color:#fff}
+.g .pair .btn{padding:8px 11px}
+#zones .do{background:var(--gold);color:var(--goldInk)}
+.share{padding:10px 12px 12px;display:grid;gap:8px}.share .top{display:flex;gap:8px;align-items:center}.share .top p{flex:1;min-height:40px}.share .top b{color:var(--ink);font-size:17px}.give{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}.give .btn{min-height:48px;padding:8px 6px;white-space:nowrap}.give .btn:last-child{padding:8px 12px}.give .btn:disabled{background:var(--ground);border-color:transparent;color:#7b8b8e;cursor:default}.share p{font-size:15px;color:var(--muted);line-height:1.3}
+.tally{display:grid;grid-template-columns:auto 1fr auto;gap:3px 10px;align-items:center;font-size:15px}.tally b{text-align:right}.tally span{white-space:nowrap}
+#sheet .seg{margin:2px 0 10px}
+.ask{background:var(--ground);border-radius:8px;padding:10px 12px;margin-bottom:12px}.ask p{font-weight:600;margin-bottom:8px}.ask .pair .btn{flex:1}
+.lead{display:flex;gap:8px;padding:10px 12px 0;background:var(--paper)}.lead .btn{flex:1}
+@media(min-width:900px){header{flex-wrap:nowrap}#teams{order:0;flex:none;margin:0}#teams button{padding:4px 14px}#rooms .lead{padding:10px max(12px,calc(50% - 380px)) 0}.g .pair{flex-direction:column}.g .pair .btn{min-height:38px;padding:4px 10px}}
+@media(max-width:374px){.g .pair .btn{padding:8px}}
+@media(max-width:899px){body[data-view=map] #toast{top:176px}body:has(#sheet:not([hidden])) #toast{top:118px}}
+.rm.picked{border-color:var(--ink)!important;box-shadow:0 0 0 calc(3px*var(--k)) var(--gold);z-index:2}
+.rm.picked::after{content:"✓";position:absolute;right:0;bottom:0;background:var(--gold);color:var(--goldInk);font-size:calc(14px*var(--k));font-weight:800;line-height:1;padding:calc(2px*var(--k)) calc(4px*var(--k));border-top-left-radius:calc(5px*var(--k))}
+#box{position:absolute;z-index:4;border:calc(2px*var(--k)) dashed var(--ink);background:#f5a62333;border-radius:4px;pointer-events:none}
+#zones .kind{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}#zones .kind[aria-pressed=true]{background:var(--ink);color:#fff}
+#map.l0 .rm.picked{background:var(--gold);color:var(--goldInk)}#map.l0 .rm.picked::after{display:none}
+@media(max-height:660px){.share{padding:8px 12px;gap:6px}.share .rest{display:none}}
+.share .said{font-size:16px;line-height:1.25;display:block}
+.h.gone{opacity:.6;text-decoration:line-through}.h.gone small{text-decoration:none}#hlist>.btn{width:100%;margin-bottom:4px}
